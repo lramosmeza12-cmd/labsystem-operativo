@@ -1,0 +1,19 @@
+{
+  "name": "labsystem-operativo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "dev": "node --env-file-if-exists=.env --watch src/server.mjs",
+    "init": "node --env-file-if-exists=.env bin/manage.mjs init",
+    "demo": "node --env-file-if-exists=.env bin/manage.mjs demo",
+    "backup": "node --env-file-if-exists=.env bin/manage.mjs backup",
+    "test": "node --test test/*.test.mjs",
+    "check": "node bin/check.mjs",
+    "restore": "node bin/restore.mjs"
+  }
+}

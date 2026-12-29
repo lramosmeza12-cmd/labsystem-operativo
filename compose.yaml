@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PUBLIC_ORIGIN: "https://${LABSYSTEM_DOMAIN:?Define LABSYSTEM_DOMAIN en .env}"
+      TRUST_PROXY: "1"
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      LABSYSTEM_DB: /app/data/labsystem.sqlite
+    volumes:
+      - labsystem-data:/app/data
+    networks:
+      - internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      LABSYSTEM_DOMAIN: "${LABSYSTEM_DOMAIN:?Define LABSYSTEM_DOMAIN en .env}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - internal
+      - edge
+    depends_on:
+      - app
+volumes:
+  labsystem-data:
+  caddy-data:
+  caddy-config:
+networks:
+  internal:
+    internal: true
+  edge:
